@@ -1,0 +1,145 @@
+:root {
+  /* Core AMOLED Palette */
+  --bg-amoled: #000000;
+  --bg-surface-1: #0A0907;   /* sidebar / deepest backdrop */
+  --bg-surface-2: #110E0B;   /* cards / panels / modals */
+  --bg-surface-3: #1A1510;   /* inputs / hover states */
+  --bg-surface-4: #231B14;   /* popovers / active states */
+  --bg-glass: rgba(17, 14, 11, 0.72);
+  --bg-glass-input: rgba(17, 14, 11, 0.85);
+
+  /* Amber Glow Palette */
+  --glow-primary: #C44C1E;   /* deep terracotta */
+  --glow-secondary: #E06738; /* amber-copper */
+  --glow-highlight: #F0894A; /* warm radiant gold */
+  --glow-outer: #7A2808;     /* dark outer ember */
+
+  /* Text Colors */
+  --text-primary: #F5EDE4;   /* warm ivory white */
+  --text-secondary: #A89A8A; /* muted sand */
+  --text-tertiary: #6B5C4E;  /* ghost / placeholder */
+  --text-inverse: #0A0907;
+
+  /* Accent & Bubbles */
+  --accent: #E06738;
+  --accent-hover: #F0894A;
+  --accent-muted: rgba(224, 103, 56, 0.15);
+  --accent-glow: rgba(224, 103, 56, 0.35);
+  --bubble-user-from: #E06738;
+  --bubble-user-to: #C44C1E;
+
+  /* Borders & Radii */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-medium: rgba(255, 255, 255, 0.12);
+  --border-accent: rgba(224, 103, 56, 0.28);
+  --border-accent-bright: rgba(240, 137, 74, 0.50);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 30px rgba(224, 103, 56, 0.22);
+  --shadow-glow-intense: 0 0 45px rgba(240, 137, 74, 0.35);
+
+  /* Layout */
+  --sidebar-width: 280px;
+  --topbar-height: 54px;
+  --chat-font-size: 15px;
+}
+
+/* Dark Charcoal Theme Override */
+[data-theme='dark'] {
+  --bg-amoled: #161412;
+  --bg-surface-1: #1E1B18;
+  --bg-surface-2: #27231F;
+  --bg-surface-3: #322D28;
+  --bg-surface-4: #3E3731;
+  --bg-glass: rgba(30, 27, 24, 0.82);
+  --bg-glass-input: rgba(30, 27, 24, 0.92);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-medium: rgba(255, 255, 255, 0.16);
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--bg-amoled);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100%;
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+}
+
+#root {
+  min-height: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Layered AMOLED Background */
+.amoled-bg {
+  background-color: #000000;
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.amoled-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 85% 55% at 75% -5%, rgba(196, 76, 30, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 45% at -10% 105%, rgba(122, 40, 8, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 45% 35% at 50% 115%, rgba(224, 103, 56, 0.12) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+  animation: glowPulse 16s ease-in-out infinite alternate;
+}
+
+/* Subtle 3% Grain Overlay */
+.amoled-bg::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.8;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 103, 56, 0.4);
+}

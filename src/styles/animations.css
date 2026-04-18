@@ -1,0 +1,117 @@
+/* Ambient Glow Orb Breathing */
+@keyframes glowPulse {
+  0% {
+    opacity: 0.85;
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04) translateY(-10px);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Slide in from left (Sidebar Drawer) */
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Message Arrival Animation */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Modal Open Transition */
+@keyframes modalEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Toast Slide Up */
+@keyframes toastSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Thinking Verbs Crossfade */
+@keyframes verbCrossfade {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  85% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* Orb Pulse */
+@keyframes orbPulse {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(224, 103, 56, 0.4), 0 0 24px rgba(196, 76, 30, 0.2);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(240, 137, 74, 0.7), 0 0 36px rgba(224, 103, 56, 0.4);
+    transform: scale(1.08);
+  }
+}
+
+/* Thinking Dots */
+@keyframes thinkingDots {
+  0%, 20% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+  80%, 100% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+}
+
+/* Tactile Button Press */
+.btn-tactile:active {
+  transform: scale(0.95);
+  transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
