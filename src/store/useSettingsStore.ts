@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { getModels } from '../api/matrixServer';
 
 interface SettingsState {
   userName: string;
@@ -6,6 +7,8 @@ interface SettingsState {
   userBio: string;
   avatarUrl: string;
   modelId: string;
+  isLMStudioConnected: boolean;
+  activeLMStudioModel: string;
   theme: 'amoled' | 'dark' | 'light';
   fontSize: number;
   sidebarOpen: boolean;
@@ -24,6 +27,8 @@ interface SettingsState {
   setUserBio: (bio: string) => void;
   saveProfile: (name: string, handle: string, bio: string) => void;
   setModelId: (modelId: string) => void;
+  setIsLMStudioConnected: (connected: boolean) => void;
+  syncLMStudioStatus: () => Promise<void>;
   setTheme: (theme: 'amoled' | 'dark' | 'light') => void;
   setFontSize: (size: number) => void;
   setSidebarOpen: (open: boolean) => void;
@@ -97,6 +102,8 @@ export const useSettingsStore = create<SettingsState>((set) => {
     userBio: savedBio,
     avatarUrl: '',
     modelId: savedModel,
+    isLMStudioConnected: true,
+    activeLMStudioModel: savedModel,
     theme: savedTheme,
     fontSize: savedFontSize,
     sidebarOpen: false, // Default closed on mobile
@@ -130,7 +137,31 @@ export const useSettingsStore = create<SettingsState>((set) => {
     },
     setModelId: (modelId) => {
       localStorage.setItem('matrix_modelId', modelId);
-      set({ modelId });
+      set({ modelId, activeLMStudioModel: modelId });
+    },
+    setIsLMStudioConnected: (isLMStudioConnected) => set({ isLMStudioConnected }),
+    syncLMStudioStatus: async () => {
+      try {
+        const models = await getModels();
+        if (models && models.length > 0) {
+          const firstModelId = models[0].id;
+          const currentModel = get().modelId;
+          const isStillValid = currentModel && models.some((m) => m.id === currentModel);
+          const resolvedModel = isStillValid ? currentModel : firstModelId;
+
+          if (resolvedModel !== currentModel) {
+            get().setModelId(resolvedModel);
+          }
+          set({
+            isLMStudioConnected: true,
+            activeLMStudioModel: resolvedModel,
+          });
+        } else {
+          set({ isLMStudioConnected: false });
+        }
+      } catch {
+        set({ isLMStudioConnected: false });
+      }
     },
     setTheme: (theme) => {
       localStorage.setItem('matrix_theme', theme);

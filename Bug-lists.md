@@ -8,7 +8,7 @@ This document tracks all **ongoing** and **resolved** bugs encountered during th
 
 | Total Logged | 🟡 Ongoing Bugs | 🟢 Resolved Bugs | 🔴 Critical / Blocker |
 | :---: | :---: | :---: | :---: |
-| 23 | 3 | 20 | 0 |
+| 23 | 2 | 21 | 0 |
 
 ---
 
@@ -20,7 +20,6 @@ This document tracks all **ongoing** and **resolved** bugs encountered during th
 |---|---|---|---|---|---|
 | BUG-021 | 2026-09-18 | Medium | Chat / AutoScroll | Streaming auto-scroll overrides manual scroll-up inspection | 🟡 In Progress |
 | BUG-022 | 2026-09-18 | Medium | Projects & Artifacts / UX | Deleting projects/artifacts lacks safety confirmation modal | 🟡 Backlog |
-| BUG-023 | 2026-09-18 | Low | Connectivity / Diagnostics | Disconnected LM Studio generates raw HTTP error rather than actionable UI alert | 🟡 Backlog |
 
 ### [BUG-021] Streaming auto-scroll overrides manual scroll-up inspection
 - **Date Logged**: 2026-09-18

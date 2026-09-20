@@ -148,6 +148,7 @@ export const InputBar: React.FC = () => {
               type="button"
               onClick={() => setSettingsModalOpen(true)}
               className="matrix-btn matrix-btn-ghost btn-tactile"
+              title={modelId ? `Matrix-1 Ultra (LM Studio: ${modelId})` : 'Matrix-1 Ultra'}
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -161,8 +162,8 @@ export const InputBar: React.FC = () => {
               }}
             >
               <Cpu size={12} color="#E06738" />
-              <span style={{ maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                {modelId ? `${modelId} • Local` : 'LM Studio • Local ▾'}
+              <span style={{ maxWidth: '160px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 500 }}>
+                Matrix-1 Ultra • Local
               </span>
             </button>
           </div>

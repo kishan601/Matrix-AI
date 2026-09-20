@@ -15,6 +15,7 @@ import {
 import { useChatStore } from '../../store/useChatStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { UserProfileBar } from './UserProfileBar';
+import { BreathingLED } from './BreathingLED';
 
 export const Sidebar: React.FC = () => {
   const { sessions, activeSessionId, loadSessions, selectSession, createNewSession, deleteSession, renameSession } = useChatStore();
@@ -172,6 +173,7 @@ export const Sidebar: React.FC = () => {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <BreathingLED showLabel={false} />
           <button
             onClick={handleCollapseClick}
             className="matrix-btn matrix-btn-ghost btn-tactile"

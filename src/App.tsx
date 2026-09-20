@@ -12,7 +12,6 @@ import { ProfilePage } from './components/profile/ProfilePage';
 import { SettingsModal } from './components/settings/SettingsModal';
 import { SearchModal } from './components/layout/SearchModal';
 import { MemoryDrawer } from './components/chat/MemoryDrawer';
-import { PanelLeftOpen } from 'lucide-react';
 
 export const App: React.FC = () => {
   const {
@@ -22,6 +21,7 @@ export const App: React.FC = () => {
     fontSize,
     desktopSidebarCollapsed,
     toggleDesktopSidebar,
+    syncLMStudioStatus,
   } = useSettingsStore();
   const { loadSessions } = useChatStore();
 
@@ -31,6 +31,15 @@ export const App: React.FC = () => {
     document.documentElement.style.fontSize = `${fontSize}px`;
     document.documentElement.style.setProperty('--chat-font-size', `${fontSize}px`);
   }, [theme, fontSize]);
+
+  // 15-second Heartbeat: auto-detect loaded model in LM Studio and update online/disconnected status
+  useEffect(() => {
+    syncLMStudioStatus();
+    const heartbeatInterval = setInterval(() => {
+      syncLMStudioStatus();
+    }, 15000);
+    return () => clearInterval(heartbeatInterval);
+  }, [syncLMStudioStatus]);
 
   useEffect(() => {
     loadSessions();
@@ -57,30 +66,6 @@ export const App: React.FC = () => {
     >
       {/* Sidebar (Desktop fixed / Mobile drawer) */}
       <Sidebar />
-
-      {/* Floating Reopen Button on Desktop when Sidebar is Collapsed */}
-      {desktopSidebarCollapsed && (
-        <button
-          onClick={toggleDesktopSidebar}
-          className="matrix-btn matrix-btn-ghost btn-tactile"
-          style={{
-            position: 'fixed',
-            top: '14px',
-            left: '14px',
-            zIndex: 45,
-            background: 'rgba(26, 21, 16, 0.9)',
-            border: '1px solid var(--border-medium)',
-            borderRadius: 'var(--radius-sm)',
-            padding: '8px',
-            color: 'var(--text-secondary)',
-            boxShadow: '0 4px 16px rgba(0,0,0,0.6)',
-            cursor: 'pointer',
-          }}
-          title="Expand sidebar"
-        >
-          <PanelLeftOpen size={18} />
-        </button>
-      )}
 
       {/* Main App Container */}
       <div

@@ -2,9 +2,10 @@ import React from 'react';
 import { Menu, Plus, Cpu, Brain } from 'lucide-react';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { useChatStore } from '../../store/useChatStore';
+import { BreathingLED } from './BreathingLED';
 
 export const TopBar: React.FC = () => {
-  const { toggleSidebar, modelId, setSettingsModalOpen, setMemoryDrawerOpen } = useSettingsStore();
+  const { toggleSidebar, toggleDesktopSidebar, modelId, setSettingsModalOpen, setMemoryDrawerOpen, isLMStudioConnected } = useSettingsStore();
   const { createNewSession, memoryBlocks } = useChatStore();
 
   return (
@@ -19,7 +20,7 @@ export const TopBar: React.FC = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '0 12px',
+        padding: '0 16px',
         background: 'rgba(10, 9, 7, 0.82)',
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
@@ -27,12 +28,18 @@ export const TopBar: React.FC = () => {
         zIndex: 30,
       }}
     >
-      {/* Hamburger Trigger */}
+      {/* Navigation Toggle Trigger */}
       <button
-        onClick={toggleSidebar}
+        onClick={() => {
+          if (window.innerWidth >= 768) {
+            toggleDesktopSidebar();
+          } else {
+            toggleSidebar();
+          }
+        }}
         className="matrix-btn matrix-btn-ghost btn-tactile"
         style={{ padding: '8px', borderRadius: 'var(--radius-sm)', color: 'var(--text-primary)' }}
-        title="Open navigation"
+        title="Toggle navigation"
       >
         <Menu size={20} />
       </button>
@@ -42,6 +49,7 @@ export const TopBar: React.FC = () => {
         <button
           onClick={() => setSettingsModalOpen(true)}
           className="matrix-btn matrix-btn-ghost btn-tactile"
+          title={modelId ? `Matrix-1 Ultra (LM Studio: ${modelId})` : 'Matrix-1 Ultra'}
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -49,15 +57,15 @@ export const TopBar: React.FC = () => {
             padding: '5px 12px',
             borderRadius: 'var(--radius-full)',
             background: 'rgba(26, 21, 16, 0.8)',
-            border: '1px solid var(--border-medium)',
+            border: isLMStudioConnected ? '1px solid var(--border-medium)' : '1px solid rgba(239, 68, 68, 0.4)',
             fontSize: '0.8rem',
             color: 'var(--text-primary)',
-            maxWidth: '180px',
+            maxWidth: '195px',
           }}
         >
           <Cpu size={13} color="#E06738" />
-          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-            {modelId || 'Matrix Local'}
+          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 500 }}>
+            Matrix-1 Ultra • Local
           </span>
         </button>
 
@@ -81,15 +89,18 @@ export const TopBar: React.FC = () => {
         )}
       </div>
 
-      {/* New Chat Action */}
-      <button
-        onClick={() => createNewSession()}
-        className="matrix-btn matrix-btn-ghost btn-tactile"
-        style={{ padding: '8px', borderRadius: 'var(--radius-sm)', color: 'var(--text-primary)' }}
-        title="New chat"
-      >
-        <Plus size={20} color="#F0894A" />
-      </button>
+      {/* Right Side Navigation Controls: Breathing LED + New Chat */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <BreathingLED showLabel={false} />
+        <button
+          onClick={() => createNewSession()}
+          className="matrix-btn matrix-btn-ghost btn-tactile"
+          style={{ padding: '8px', borderRadius: 'var(--radius-sm)', color: 'var(--text-primary)' }}
+          title="New chat"
+        >
+          <Plus size={20} color="#F0894A" />
+        </button>
+      </div>
     </header>
   );
 };

@@ -5,6 +5,7 @@ import { ThinkingIndicator } from './ThinkingIndicator';
 import { MarkdownRenderer } from './MarkdownRenderer';
 import { HomePage } from '../home/HomePage';
 import { Pencil, Check, X, Brain } from 'lucide-react';
+import { BreathingLED } from '../layout/BreathingLED';
 
 export const MessageList: React.FC = () => {
   const {
@@ -163,24 +164,27 @@ export const MessageList: React.FC = () => {
         </div>
 
         {/* Status Indicators */}
-        {memoryBlocks.length > 0 && (
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '5px',
-              padding: '2px 8px',
-              borderRadius: 'var(--radius-full)',
-              background: 'rgba(224, 103, 56, 0.12)',
-              border: '1px solid rgba(224, 103, 56, 0.25)',
-              fontSize: '0.72rem',
-              color: 'var(--glow-highlight)',
-            }}
-          >
-            <Brain size={12} />
-            <span>Memory active</span>
-          </div>
-        )}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          {memoryBlocks.length > 0 && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '5px',
+                padding: '2px 8px',
+                borderRadius: 'var(--radius-full)',
+                background: 'rgba(224, 103, 56, 0.12)',
+                border: '1px solid rgba(224, 103, 56, 0.25)',
+                fontSize: '0.72rem',
+                color: 'var(--glow-highlight)',
+              }}
+            >
+              <Brain size={12} />
+              <span>Memory active</span>
+            </div>
+          )}
+          <BreathingLED showLabel={true} />
+        </div>
       </div>
 
       {messages.map((msg, idx) => {
