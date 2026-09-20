@@ -49,7 +49,7 @@ export const BreathingLED: React.FC<BreathingLEDProps> = ({ showLabel = false, c
           borderRadius: '50%',
           flexShrink: 0,
           animation: isLMStudioConnected
-            ? 'ledBreathingCycle 8s infinite cubic-bezier(0.4, 0, 0.2, 1)'
+            ? 'ledBreathingCycle 5.5s infinite ease-in-out'
             : 'ledDisconnectedRed 1.8s infinite ease-in-out',
         }}
       />

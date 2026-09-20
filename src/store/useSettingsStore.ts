@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { getModels } from '../api/matrixServer';
+import { getModels, testConnection } from '../api/matrixServer';
 
 interface SettingsState {
   userName: string;
@@ -63,7 +63,7 @@ const defaultInitialActivity: Record<string, number> = {
   '2026-09-17': 260000,
 };
 
-export const useSettingsStore = create<SettingsState>((set) => {
+export const useSettingsStore = create<SettingsState>((set, get) => {
   // Load saved UI prefs from localStorage
   const savedName = localStorage.getItem('matrix_userName') || 'kishan kumar';
   const savedHandle = localStorage.getItem('matrix_userHandle') || '@kishan-1';
@@ -156,10 +156,21 @@ export const useSettingsStore = create<SettingsState>((set) => {
             isLMStudioConnected: true,
             activeLMStudioModel: resolvedModel,
           });
+          return;
+        }
+
+        // If no models actively returned, check if LM Studio server is reachable
+        const testRes = await testConnection();
+        if (testRes && testRes.ok) {
+          set({
+            isLMStudioConnected: true,
+            activeLMStudioModel: 'Online (Ready)',
+          });
         } else {
           set({ isLMStudioConnected: false });
         }
-      } catch {
+      } catch (err) {
+        console.warn('LM Studio heartbeat check failed:', err);
         set({ isLMStudioConnected: false });
       }
     },

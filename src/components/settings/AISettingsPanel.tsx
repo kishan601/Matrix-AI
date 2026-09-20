@@ -4,7 +4,15 @@ import { getModels, testConnection, type ModelItem } from '../../api/matrixServe
 import { useSettingsStore } from '../../store/useSettingsStore';
 
 export const AISettingsPanel: React.FC = () => {
-  const { modelId, setModelId, temperature, setTemperature, systemPrompt, setSystemPrompt } = useSettingsStore();
+  const {
+    modelId,
+    setModelId,
+    temperature,
+    setTemperature,
+    systemPrompt,
+    setSystemPrompt,
+    syncLMStudioStatus,
+  } = useSettingsStore();
 
   const [baseUrl, setBaseUrl] = useState(localStorage.getItem('matrix_lmStudioUrl') || 'http://localhost:1234');
   const [apiKey, setApiKey] = useState(localStorage.getItem('matrix_apiKey') || 'lm-studio');
@@ -42,6 +50,7 @@ export const AISettingsPanel: React.FC = () => {
       setTestResult(res);
       if (res.ok) {
         await loadModelList();
+        await syncLMStudioStatus();
       }
     } catch (err: any) {
       setTestResult({ ok: false, latency: 0, error: err.message });
@@ -294,6 +303,7 @@ export const AISettingsPanel: React.FC = () => {
             localStorage.setItem('matrix_lmStudioUrl', baseUrl);
             localStorage.setItem('matrix_apiKey', apiKey);
             setSavedToast(true);
+            syncLMStudioStatus();
             setTimeout(() => setSavedToast(false), 2500);
           }}
           className="matrix-btn matrix-btn-primary btn-tactile"
